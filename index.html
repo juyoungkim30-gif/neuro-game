@@ -3,24 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NeuroQuest — Level 1</title>
+  <title>NeuroQuest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="game-container">
+  <div class="app-shell">
+    <!-- Top Stats Bar -->
     <header class="top-bar">
-      <h1 class="logo">NeuroQuest</h1>
+      <div class="brand">NeuroQuest</div>
       <div class="stats">
-        <span id="streak">🔥 0</span>
-        <span id="xp">⚡ 0 XP</span>
+        <div class="stat-pill streak-pill" title="Daily streak">
+          <span>🔥</span>
+          <span id="streak-count">0</span>
+        </div>
+        <div class="stat-pill coin-pill" title="Coins">
+          <span>🪙</span>
+          <span id="coin-count">0</span>
+        </div>
       </div>
     </header>
 
-    <div class="progress-wrapper">
-      <div id="progress-bar" class="progress-bar"></div>
-    </div>
-
-  <!-- MAP SCREEN -->
+    <!-- MAP SCREEN -->
     <main id="map-screen" class="screen">
       <div class="map-top-row">
         <div>
@@ -32,3 +38,84 @@
 
       <div id="level-path" class="level-path"></div>
     </main>
+
+    <!-- SHOP SCREEN -->
+    <section id="shop-screen" class="screen hidden">
+      <div class="shop-header">
+        <h1>Avatar Closet</h1>
+        <p class="subtitle">Earn coins by beating levels, then customize your buddy.</p>
+      </div>
+
+      <div class="avatar-stage">
+        <div id="shop-avatar" class="shop-avatar"></div>
+      </div>
+
+      <div class="shop-tabs">
+        <button class="filter-btn active" data-slot="all">All</button>
+        <button class="filter-btn" data-slot="hat">Hats</button>
+        <button class="filter-btn" data-slot="eyes">Eyewear</button>
+        <button class="filter-btn" data-slot="outfit">Outfits</button>
+      </div>
+
+      <div id="shop-grid" class="shop-grid"></div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quiz-screen" class="screen hidden">
+      <div class="quiz-top">
+        <button id="quit-quiz-btn" class="icon-btn" aria-label="Back to map">✕</button>
+        <div class="progress-wrapper">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <p id="quiz-level-label" class="level-tag">Level 1</p>
+      <h2 id="question-text" class="question-text">Loading...</h2>
+      <div id="options-container" class="options"></div>
+
+      <div id="feedback-box" class="feedback hidden">
+        <p id="feedback-title" class="feedback-title"></p>
+        <p id="feedback-text" class="feedback-text"></p>
+        <button id="next-btn" class="action-btn">Continue</button>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="result-screen" class="screen hidden">
+      <div class="result-card">
+        <div class="result-badge">🎉</div>
+        <h2 id="result-title">Level Complete!</h2>
+        <p id="result-summary" class="subtitle"></p>
+
+        <div class="reward-row">
+          <div class="reward-box">
+            <span class="reward-label">Coins Earned</span>
+            <span id="reward-coins" class="reward-value">🪙 +0</span>
+          </div>
+          <div class="reward-box">
+            <span class="reward-label">Daily Streak</span>
+            <span id="reward-streak" class="reward-value">🔥 0</span>
+          </div>
+        </div>
+        <p id="streak-note" class="streak-note"></p>
+
+        <button id="back-to-map-btn" class="action-btn">Back to Path</button>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav id="bottom-nav" class="bottom-nav">
+      <button class="nav-btn active" data-screen="map">
+        <span class="nav-icon">🗺️</span>
+        <span>Path</span>
+      </button>
+      <button class="nav-btn" data-screen="shop">
+        <span class="nav-icon">🛍️</span>
+        <span>Shop</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
