@@ -73,7 +73,7 @@ body {
 .stat-pill {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
   font-weight: 800;
@@ -84,6 +84,27 @@ body {
 
 .streak-pill { color: var(--orange); }
 .coin-pill { color: var(--amber-dark); }
+
+/* Shiny Gold Coin Icon */
+.coin-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fde68a 0%, #f59e0b 58%, #b45309 100%);
+  border: 2px solid #92400e;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35);
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.reward-value .coin-icon,
+.shop-action-btn .coin-icon {
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  transform: translateY(-1px);
+}
 
 /* Screens */
 .screen {
@@ -342,6 +363,9 @@ body {
   font-weight: 800;
   font-size: 0.85rem;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .shop-action-btn.buy { background: var(--amber); color: #ffffff; border-bottom: 3px solid var(--amber-dark); }
@@ -533,10 +557,125 @@ body {
 
 .result-badge { font-size: 3.5rem; }
 .reward-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin: 8px 0; }
-.reward-box { background: var(--bg); border: 2px solid var(--border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+.reward-box { background: var(--bg); border: 2px solid var(--border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px; align-items: center; }
 .reward-label { font-size: 0.78rem; font-weight: 800; color: var(--muted); text-transform: uppercase; }
-.reward-value { font-size: 1.3rem; font-weight: 900; }
+.reward-value { font-size: 1.3rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; }
 .streak-note { font-size: 0.88rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+
+/* Certificate Banner & Card */
+.cert-banner {
+  width: 100%;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #ffffff;
+  border-radius: 18px;
+  border-bottom: 5px solid #b45309;
+  padding: 18px 20px;
+  text-align: center;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cert-banner-btn {
+  background: #ffffff;
+  color: #b45309;
+  border: none;
+  border-bottom: 3px solid #fde68a;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 900;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.cert-input-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.cert-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.certificate-card {
+  background: #fffdf7;
+  border: 6px double #d97706;
+  border-radius: 18px;
+  padding: 28px 20px;
+  text-align: center;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.cert-kicker {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #b45309;
+}
+
+.cert-heading {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--ink);
+  margin: 6px 0 18px;
+}
+
+.cert-sub {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.cert-name {
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: #0f766e;
+  margin: 6px 0 14px;
+  border-bottom: 2px solid #e5e0d5;
+  padding-bottom: 8px;
+}
+
+.cert-body {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.cert-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.cert-seal {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f59e0b;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  border: 2px solid #b45309;
+}
 
 /* Bottom Navigation */
 .bottom-nav {
@@ -575,4 +714,4 @@ body {
   color: var(--teal-dark);
 }
 
-.nav-icon { font-size: 1.3rem; }
+.nav-icon { font-size
