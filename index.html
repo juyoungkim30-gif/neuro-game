@@ -20,7 +20,7 @@
           <span id="streak-count">0</span>
         </div>
         <div class="stat-pill coin-pill" title="Coins">
-          <span>🪙</span>
+          <span class="coin-icon" aria-hidden="true"></span>
           <span id="coin-count">0</span>
         </div>
       </div>
@@ -122,7 +122,7 @@
         <div class="reward-row">
           <div class="reward-box">
             <span class="reward-label">Coins Earned</span>
-            <span id="reward-coins" class="reward-value">🪙 +0</span>
+            <span id="reward-coins" class="reward-value"><span class="coin-icon"></span>+0</span>
           </div>
           <div class="reward-box">
             <span class="reward-label">Daily Streak</span>
@@ -133,6 +133,31 @@
 
         <button id="back-to-map-btn" class="action-btn">Back to Path</button>
       </div>
+    </section>
+
+    <!-- CERTIFICATE SCREEN -->
+    <section id="cert-screen" class="screen hidden">
+      <div class="quiz-top">
+        <button id="cert-back-btn" class="icon-btn" aria-label="Back to map">✕</button>
+        <p class="level-tag" style="margin:0;">Your Certificate</p>
+      </div>
+
+      <label class="cert-input-label" for="cert-name-input">Name on certificate</label>
+      <input id="cert-name-input" class="cert-input" type="text" placeholder="Type your name..." maxlength="40" />
+
+      <div id="certificate-card" class="certificate-card">
+        <p class="cert-kicker">MYELIN · CERTIFICATE OF COMPLETION</p>
+        <h2 class="cert-heading">Neuroscience Foundations</h2>
+        <p class="cert-sub">This certifies that</p>
+        <p id="cert-display-name" class="cert-name">Future Neuroscientist</p>
+        <p class="cert-body">has successfully completed all <strong>5 Units &amp; 20 Levels</strong> of the Myelin Neuroscience Course.</p>
+        <div class="cert-footer">
+          <span id="cert-date">Completed</span>
+          <span class="cert-seal">★</span>
+        </div>
+      </div>
+
+      <button id="cert-print-btn" class="action-btn">Save / Print Certificate</button>
     </section>
 
     <!-- Bottom Navigation -->
