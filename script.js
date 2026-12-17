@@ -1,123 +1,1141 @@
-const questions = [
+// ===== 5 UNITS · 20 LEVELS CURRICULUM =====
+const UNITS = [
   {
-    question: "Which part of the brain is primarily responsible for balance and coordinating smooth movement?",
-    options: ["Frontal lobe", "Cerebellum", "Occipital lobe", "Hippocampus"],
-    answer: "Cerebellum",
-    explanation: "The cerebellum sits at the back base of the brain and fine-tunes balance, posture, and coordination."
+    id: 1,
+    kicker: "UNIT 1",
+    title: "Brain Foundations",
+    desc: "Learn the major regions and what each one controls.",
+    color: "#14b8a6",
+    levels: [
+      {
+        id: 1,
+        title: "Major Regions",
+        icon: "🧠",
+        offset: "center",
+        bonusCoins: 25,
+        questions: [
+          {
+            question: "Which part of the brain coordinates balance and smooth movement?",
+            options: ["Frontal lobe", "Cerebellum", "Occipital lobe", "Hippocampus"],
+            answer: "Cerebellum",
+            explanation: "The cerebellum sits at the back base of the brain and fine-tunes balance and posture."
+          },
+          {
+            question: "Which part connects the brain to the spinal cord and controls breathing and heart rate?",
+            options: ["Parietal lobe", "Brainstem", "Amygdala", "Temporal lobe"],
+            answer: "Brainstem",
+            explanation: "The brainstem regulates automatic survival functions like heartbeat and breathing."
+          },
+          {
+            question: "What is the wrinkly outer layer of the brain called?",
+            options: ["Cerebral cortex", "Corpus callosum", "Thalamus", "Medulla"],
+            answer: "Cerebral cortex",
+            explanation: "Its folds (gyri) and grooves (sulci) pack more surface area into your skull."
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "The 4 Lobes",
+        icon: "🎯",
+        offset: "offset-right",
+        bonusCoins: 25,
+        questions: [
+          {
+            question: "Which lobe processes visual information from your eyes?",
+            options: ["Temporal lobe", "Parietal lobe", "Occipital lobe", "Frontal lobe"],
+            answer: "Occipital lobe",
+            explanation: "Located at the back of the head, the occipital lobe contains the primary visual cortex."
+          },
+          {
+            question: "Which lobe handles planning, decision-making, and impulse control?",
+            options: ["Frontal lobe", "Occipital lobe", "Temporal lobe", "Parietal lobe"],
+            answer: "Frontal lobe",
+            explanation: "Especially the prefrontal cortex, which is the last area to fully mature."
+          },
+          {
+            question: "Which lobe processes touch, temperature, and pain?",
+            options: ["Parietal lobe", "Occipital lobe", "Temporal lobe", "Frontal lobe"],
+            answer: "Parietal lobe",
+            explanation: "It holds the somatosensory cortex, mapping sensations from across your body."
+          },
+          {
+            question: "Which lobe is key for hearing and language comprehension?",
+            options: ["Temporal lobe", "Occipital lobe", "Cerebellum", "Frontal lobe"],
+            answer: "Temporal lobe",
+            explanation: "Sitting near your ears, the temporal lobes process sound and speech."
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "The Limbic System",
+        icon: "❤️",
+        offset: "offset-left",
+        bonusCoins: 30,
+        questions: [
+          {
+            question: "Which almond-shaped structure acts as the brain's fear and emotion alarm?",
+            options: ["Amygdala", "Hippocampus", "Thalamus", "Cerebellum"],
+            answer: "Amygdala",
+            explanation: "The amygdala flags emotional significance and helps trigger fight-or-flight."
+          },
+          {
+            question: "Which seahorse-shaped structure converts short-term memories to long-term?",
+            options: ["Hippocampus", "Hypothalamus", "Amygdala", "Pons"],
+            answer: "Hippocampus",
+            explanation: "Damage to the hippocampus makes forming new long-term memories extremely hard."
+          },
+          {
+            question: "Which structure acts as the brain's sensory relay station (except for smell)?",
+            options: ["Thalamus", "Brainstem", "Cerebellum", "Broca's area"],
+            answer: "Thalamus",
+            explanation: "Almost all sensory signals route through the thalamus before reaching the cortex."
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "Left vs. Right",
+        icon: "⚖️",
+        offset: "center",
+        bonusCoins: 30,
+        questions: [
+          {
+            question: "What thick bundle of fibers connects the left and right hemispheres?",
+            options: ["Corpus callosum", "Brainstem", "Myelin sheath", "Thalamus"],
+            answer: "Corpus callosum",
+            explanation: "The corpus callosum lets both halves of the brain share information rapidly."
+          },
+          {
+            question: "Which hemisphere typically controls the right side of your body?",
+            options: ["Left hemisphere", "Right hemisphere", "Both equally", "Cerebellum only"],
+            answer: "Left hemisphere",
+            explanation: "Most motor and sensory pathways cross over (decussate) to the opposite side."
+          },
+          {
+            question: "In most people, key language areas like Broca's area are found in the:",
+            options: ["Left hemisphere", "Right hemisphere", "Occipital lobe", "Brainstem"],
+            answer: "Left hemisphere",
+            explanation: "For most people, speech production and comprehension are left-lateralized."
+          }
+        ]
+      }
+    ]
   },
   {
-    question: "Which lobe is mainly responsible for processing visual information from your eyes?",
-    options: ["Temporal lobe", "Parietal lobe", "Occipital lobe", "Frontal lobe"],
-    answer: "Occipital lobe",
-    explanation: "Located at the very back of the brain, the occipital lobe contains the primary visual cortex."
+    id: 2,
+    kicker: "UNIT 2",
+    title: "Cells & Signals",
+    desc: "Zoom in on how individual neurons talk to each other.",
+    color: "#6366f1",
+    levels: [
+      {
+        id: 5,
+        title: "Parts of a Neuron",
+        icon: "⚡",
+        offset: "center",
+        bonusCoins: 30,
+        questions: [
+          {
+            question: "Which branch-like parts receive incoming signals from other neurons?",
+            options: ["Dendrites", "Axons", "Myelin", "Synapses"],
+            answer: "Dendrites",
+            explanation: "Dendrites act like antennas catching chemical messages from neighboring cells."
+          },
+          {
+            question: "What long cable carries an electrical impulse away from the cell body?",
+            options: ["Axon", "Dendrite", "Soma", "Receptor"],
+            answer: "Axon",
+            explanation: "The axon conducts the action potential down to the axon terminals."
+          },
+          {
+            question: "What fatty layer insulates axons to speed up signal transmission?",
+            options: ["Myelin sheath", "Gray matter", "Dendrite", "Synapse"],
+            answer: "Myelin sheath",
+            explanation: "Myelin lets signals jump between gaps (nodes of Ranvier), traveling much faster."
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: "Action Potentials",
+        icon: "📈",
+        offset: "offset-left",
+        bonusCoins: 35,
+        questions: [
+          {
+            question: "When a neuron is at rest, its inside is slightly more:",
+            options: ["Negative", "Positive", "Neutral", "Hollow"],
+            answer: "Negative",
+            explanation: "Resting potential is about -70 mV because of ion distribution across the membrane."
+          },
+          {
+            question: "Which ion rushes INTO the neuron to trigger an action potential?",
+            options: ["Sodium (Na+)", "Chloride (Cl-)", "Iron (Fe)", "Oxygen"],
+            answer: "Sodium (Na+)",
+            explanation: "Sodium channels open, depolarizing the membrane so the signal fires."
+          },
+          {
+            question: "What does the 'all-or-none' principle mean?",
+            options: [
+              "A neuron either fires at full strength or not at all",
+              "All neurons fire at the exact same second",
+              "A neuron can only fire once a day",
+              "Signals get weaker as they travel down the axon"
+            ],
+            answer: "A neuron either fires at full strength or not at all",
+            explanation: "Once threshold is hit, an action potential always fires at the same amplitude."
+          }
+        ]
+      },
+      {
+        id: 7,
+        title: "The Synapse",
+        icon: "🔗",
+        offset: "offset-right",
+        bonusCoins: 35,
+        questions: [
+          {
+            question: "What is the tiny gap between two neurons called?",
+            options: ["Synaptic cleft", "Axon hillock", "Node of Ranvier", "Soma"],
+            answer: "Synaptic cleft",
+            explanation: "Electrical signals turn into chemical signals (neurotransmitters) to cross this gap."
+          },
+          {
+            question: "Where are neurotransmitters stored before they are released?",
+            options: ["Vesicles", "Dendrites", "Myelin", "Nucleus"],
+            answer: "Vesicles",
+            explanation: "Tiny sacs called synaptic vesicles fuse with the membrane to release chemicals."
+          },
+          {
+            question: "What is 'reuptake'?",
+            options: [
+              "The sending neuron reabsorbs leftover neurotransmitters",
+              "A neuron destroys its own axon",
+              "Signals traveling backward",
+              "Growing a brand-new brain lobe"
+            ],
+            answer: "The sending neuron reabsorbs leftover neurotransmitters",
+            explanation: "Reuptake clears the synapse and recycles neurotransmitters for future signals."
+          }
+        ]
+      },
+      {
+        id: 8,
+        title: "Glial Cells",
+        icon: "🛡️",
+        offset: "center",
+        bonusCoins: 35,
+        questions: [
+          {
+            question: "What is the main job of glial cells?",
+            options: [
+              "Support, insulate, and protect neurons",
+              "Replace the skull",
+              "Pump blood through the lungs",
+              "Store only visual memories"
+            ],
+            answer: "Support, insulate, and protect neurons",
+            explanation: "Glia keep the brain's environment balanced, clean, and well-insulated."
+          },
+          {
+            question: "Which glial cells act as the brain's immune defense?",
+            options: ["Microglia", "Astrocytes", "Oligodendrocytes", "Cones"],
+            answer: "Microglia",
+            explanation: "Microglia patrol for damage, debris, and pathogens inside the CNS."
+          },
+          {
+            question: "Which glial cells form myelin inside the brain and spinal cord?",
+            options: ["Oligodendrocytes", "Schwann cells", "Microglia", "Rods"],
+            answer: "Oligodendrocytes",
+            explanation: "Oligodendrocytes myelinate the CNS, while Schwann cells myelinate peripheral nerves."
+          }
+        ]
+      }
+    ]
   },
   {
-    question: "Which region helps you make decisions, plan ahead, and control impulses?",
-    options: ["Frontal lobe", "Brainstem", "Occipital lobe", "Cerebellum"],
-    answer: "Frontal lobe",
-    explanation: "The frontal lobe (especially the prefrontal cortex) handles executive functions like planning and decision-making."
+    id: 3,
+    kicker: "UNIT 3",
+    title: "Chemistry & Signals",
+    desc: "How chemical messengers shape mood, focus, and habit.",
+    color: "#f59e0b",
+    levels: [
+      {
+        id: 9,
+        title: "Dopamine",
+        icon: "✨",
+        offset: "center",
+        bonusCoins: 35,
+        questions: [
+          {
+            question: "Dopamine is most accurately linked to:",
+            options: [
+              "Motivation, reward prediction, and movement",
+              "Digesting food",
+              "Seeing in the dark",
+              "Only feeling sleepy"
+            ],
+            answer: "Motivation, reward prediction, and movement",
+            explanation: "Dopamine signals wanting, learning from surprises, and smooth motor initiation."
+          },
+          {
+            question: "Loss of dopamine-producing neurons in the substantia nigra causes:",
+            options: ["Parkinson's disease", "Asthma", "Concussion", "Migraine"],
+            answer: "Parkinson's disease",
+            explanation: "Without enough dopamine in motor circuits, movement becomes slow and shaky."
+          },
+          {
+            question: "When you get an unexpected reward, dopamine neurons typically:",
+            options: ["Spike in activity", "Shut down permanently", "Turn into glia", "Drop to zero"],
+            answer: "Spike in activity",
+            explanation: "This 'reward prediction error' teaches your brain what actions pay off."
+          }
+        ]
+      },
+      {
+        id: 10,
+        title: "Serotonin & Mood",
+        icon: "🌤️",
+        offset: "offset-right",
+        bonusCoins: 35,
+        questions: [
+          {
+            question: "Which functions are strongly influenced by serotonin?",
+            options: [
+              "Mood, sleep, and appetite",
+              "Only bone growth",
+              "Only balance",
+              "Only muscle flexing"
+            ],
+            answer: "Mood, sleep, and appetite",
+            explanation: "Serotonin helps regulate emotional balance, circadian rhythms, and gut motility."
+          },
+          {
+            question: "How do SSRIs (a common antidepressant class) work?",
+            options: [
+              "They block serotonin reuptake so more stays in the synapse",
+              "They destroy serotonin receptors",
+              "They replace the hippocampus",
+              "They stop all action potentials"
+            ],
+            answer: "They block serotonin reuptake so more stays in the synapse",
+            explanation: "SSRI stands for Selective Serotonin Reuptake Inhibitor."
+          },
+          {
+            question: "Surprisingly, where is most of the body's serotonin produced?",
+            options: ["The digestive tract (gut)", "The occipital lobe", "The fingertips", "The inner ear"],
+            answer: "The digestive tract (gut)",
+            explanation: "Around 90% is made in the gut, though brain serotonin is produced separately."
+          }
+        ]
+      },
+      {
+        id: 11,
+        title: "Gas & Brakes",
+        icon: "🚦",
+        offset: "offset-left",
+        bonusCoins: 40,
+        questions: [
+          {
+            question: "What is the brain's main EXCITATORY ('gas pedal') neurotransmitter?",
+            options: ["Glutamate", "GABA", "Melatonin", "Cortisol"],
+            answer: "Glutamate",
+            explanation: "Glutamate makes the next neuron more likely to fire and is crucial for learning."
+          },
+          {
+            question: "What is the brain's main INHIBITORY ('brake pedal') neurotransmitter?",
+            options: ["GABA", "Glutamate", "Dopamine", "Adrenaline"],
+            answer: "GABA",
+            explanation: "GABA calms neural activity so circuits don't get overexcited."
+          },
+          {
+            question: "Which neurotransmitter directly triggers skeletal muscles to contract?",
+            options: ["Acetylcholine", "Serotonin", "Melatonin", "Endorphin"],
+            answer: "Acetylcholine",
+            explanation: "Acetylcholine is released at neuromuscular junctions and also supports memory."
+          }
+        ]
+      },
+      {
+        id: 12,
+        title: "Agonists & Antagonists",
+        icon: "🧪",
+        offset: "center",
+        bonusCoins: 40,
+        questions: [
+          {
+            question: "In pharmacology, an 'agonist' is a chemical that:",
+            options: [
+              "Activates a receptor like the natural neurotransmitter",
+              "Blocks a receptor completely",
+              "Deletes a synapse",
+              "Freezes the brainstem"
+            ],
+            answer: "Activates a receptor like the natural neurotransmitter",
+            explanation: "Agonists mimic or boost a neurotransmitter's effect."
+          },
+          {
+            question: "Caffeine makes you feel awake mainly by blocking:",
+            options: ["Adenosine receptors", "Dopamine production", "Myelin", "Visual cortex"],
+            answer: "Adenosine receptors",
+            explanation: "Adenosine builds up sleepiness; caffeine acts as an antagonist to block it."
+          },
+          {
+            question: "When someone becomes 'tolerant' to a substance, they:",
+            options: [
+              "Need more to get the same effect as the brain adapts",
+              "Never feel any side effects",
+              "Grow extra cerebral lobes",
+              "Lose all reflexes"
+            ],
+            answer: "Need more to get the same effect as the brain adapts",
+            explanation: "The brain compensates by reducing receptor sensitivity or count."
+          }
+        ]
+      }
+    ]
   },
   {
-    question: "Which part connects the brain to the spinal cord and controls vital functions like breathing and heart rate?",
-    options: ["Parietal lobe", "Brainstem", "Amygdala", "Temporal lobe"],
-    answer: "Brainstem",
-    explanation: "The brainstem regulates automatic survival functions like heartbeat, breathing, and blood pressure."
+    id: 4,
+    kicker: "UNIT 4",
+    title: "Senses & Movement",
+    desc: "How the brain builds your reality and moves your body.",
+    color: "#ec4899",
+    levels: [
+      {
+        id: 13,
+        title: "Vision",
+        icon: "👁️",
+        offset: "center",
+        bonusCoins: 40,
+        questions: [
+          {
+            question: "Which photoreceptors in the retina let you see color in bright light?",
+            options: ["Cones", "Rods", "Dendrites", "Astrocytes"],
+            answer: "Cones",
+            explanation: "Cones handle color and fine detail; rods handle dim, low-light vision."
+          },
+          {
+            question: "Why do humans have a tiny 'blind spot' in each eye?",
+            options: [
+              "The optic nerve exits where there are no photoreceptors",
+              "The cornea blocks the center",
+              "The occipital lobe sleeps",
+              "Too many cones overlap"
+            ],
+            answer: "The optic nerve exits where there are no photoreceptors",
+            explanation: "Your brain seamlessly fills in the missing information so you don't notice it."
+          },
+          {
+            question: "The 'what' pathway (recognizing objects and faces) goes to the:",
+            options: ["Temporal lobe", "Cerebellum", "Brainstem", "Motor cortex"],
+            answer: "Temporal lobe",
+            explanation: "The ventral stream helps identify objects, while the dorsal stream tracks location."
+          }
+        ]
+      },
+      {
+        id: 14,
+        title: "Hearing & Balance",
+        icon: "🎧",
+        offset: "offset-right",
+        bonusCoins: 40,
+        questions: [
+          {
+            question: "Which snail-shaped inner-ear organ turns sound waves into neural signals?",
+            options: ["Cochlea", "Retina", "Amygdala", "Thalamus"],
+            answer: "Cochlea",
+            explanation: "Fluid vibrations bend tiny hair cells inside the cochlea."
+          },
+          {
+            question: "Which inner-ear system detects head rotation and helps you stay balanced?",
+            options: ["Vestibular system", "Limbic system", "Olfactory bulb", "Optic chiasm"],
+            answer: "Vestibular system",
+            explanation: "Semicircular canals track movement and work closely with your cerebellum."
+          },
+          {
+            question: "Sound signals travel primarily to the auditory cortex in the:",
+            options: ["Temporal lobe", "Occipital lobe", "Parietal lobe", "Frontal lobe"],
+            answer: "Temporal lobe",
+            explanation: "Different parts of the auditory cortex respond to different frequencies."
+          }
+        ]
+      },
+      {
+        id: 15,
+        title: "Touch & Pain",
+        icon: "✋",
+        offset: "offset-left",
+        bonusCoins: 40,
+        questions: [
+          {
+            question: "What are the specialized sensors that detect potentially harmful stimuli (pain)?",
+            options: ["Nociceptors", "Cones", "Rods", "Glial cells"],
+            answer: "Nociceptors",
+            explanation: "Nociceptors fire in response to extreme heat, pressure, or chemical irritation."
+          },
+          {
+            question: "On the somatosensory 'homunculus' map, which areas take up the most brain space?",
+            options: ["Hands and lips", "Back and calves", "Elbows and knees", "Shoulders"],
+            answer: "Hands and lips",
+            explanation: "Regions with dense touch receptors get much larger cortical territory."
+          },
+          {
+            question: "Why can you pull your hand off a hot stove BEFORE feeling pain?",
+            options: [
+              "A spinal reflex acts before the signal reaches the brain",
+              "Your hands ignore the brain completely",
+              "Heat travels slower than sound",
+              "Pain only exists in sleep"
+            ],
+            answer: "A spinal reflex acts before the signal reaches the brain",
+            explanation: "The spinal cord executes an instant protective reflex arc to prevent injury."
+          }
+        ]
+      },
+      {
+        id: 16,
+        title: "Motor Control",
+        icon: "🏃",
+        offset: "center",
+        bonusCoins: 45,
+        questions: [
+          {
+            question: "Where is the primary motor cortex located?",
+            options: ["Rear strip of the frontal lobe", "Occipital lobe", "Brainstem", "Temporal lobe"],
+            answer: "Rear strip of the frontal lobe",
+            explanation: "It sends commands down the spinal cord to trigger voluntary movement."
+          },
+          {
+            question: "Which deep brain structures help start and smooth out learned movements?",
+            options: ["Basal ganglia", "Retina", "Cochlea", "Corpus callosum"],
+            answer: "Basal ganglia",
+            explanation: "The basal ganglia act like a gatekeeper for movement and habits."
+          },
+          {
+            question: "Which structure compares intended movement with actual movement to fix errors?",
+            options: ["Cerebellum", "Amygdala", "Hippocampus", "Olfactory bulb"],
+            answer: "Cerebellum",
+            explanation: "It updates timing in real time so motions stay smooth and accurate."
+          }
+        ]
+      }
+    ]
   },
   {
-    question: "Which lobe plays a key role in processing hearing, language comprehension, and memory?",
-    options: ["Temporal lobe", "Occipital lobe", "Cerebellum", "Frontal lobe"],
-    answer: "Temporal lobe",
-    explanation: "The temporal lobes sit near your ears and house auditory processing areas as well as key memory structures."
+    id: 5,
+    kicker: "UNIT 5",
+    title: "Mind, Memory & Medicine",
+    desc: "Tie it all together like a true neuroscience nerd.",
+    color: "#0ea5e9",
+    levels: [
+      {
+        id: 17,
+        title: "Memory Systems",
+        icon: "📚",
+        offset: "center",
+        bonusCoins: 45,
+        questions: [
+          {
+            question: "Remembering how to ride a bike is an example of:",
+            options: ["Procedural memory", "Working memory", "Sensory memory", "Semantic memory"],
+            answer: "Procedural memory",
+            explanation: "Procedural (motor) memories rely heavily on the cerebellum and basal ganglia."
+          },
+          {
+            question: "Holding a phone number in your head for 10 seconds uses:",
+            options: ["Working memory", "Procedural memory", "Episodic memory", "Reflex arcs"],
+            answer: "Working memory",
+            explanation: "Working memory depends strongly on the prefrontal cortex."
+          },
+          {
+            question: "What is 'long-term potentiation' (LTP)?",
+            options: [
+              "Persistent strengthening of synapses from repeated activity",
+              "Loss of neurons during sleep",
+              "Permanent brain freeze",
+              "A type of migraine"
+            ],
+            answer: "Persistent strengthening of synapses from repeated activity",
+            explanation: "Often summarized as 'neurons that fire together, wire together.'"
+          }
+        ]
+      },
+      {
+        id: 18,
+        title: "Sleep & Rhythms",
+        icon: "🌙",
+        offset: "offset-left",
+        bonusCoins: 45,
+        questions: [
+          {
+            question: "Which brain region acts as the master clock for your circadian rhythm?",
+            options: ["Suprachiasmatic nucleus (SCN)", "Cerebellum", "Broca's area", "Amygdala"],
+            answer: "Suprachiasmatic nucleus (SCN)",
+            explanation: "Located in the hypothalamus, the SCN syncs your body clock using light cues."
+          },
+          {
+            question: "During which sleep stage do vivid dreams most commonly occur?",
+            options: ["REM sleep", "Stage 1 NREM", "Stage 3 deep sleep", "Quiet wakefulness"],
+            answer: "REM sleep",
+            explanation: "REM stands for Rapid Eye Movement; the brain is very active while muscles stay relaxed."
+          },
+          {
+            question: "Why does pulling an all-nighter hurt exam scores?",
+            options: [
+              "Sleep consolidates memories and clears metabolic waste",
+              "Neurons disappear overnight without sleep",
+              "Your occipital lobe shrinks",
+              "Sleep prevents oxygen from entering blood"
+            ],
+            answer: "Sleep consolidates memories and clears metabolic waste",
+            explanation: "Your brain replays newly learned patterns during sleep to lock them in."
+          }
+        ]
+      },
+      {
+        id: 19,
+        title: "Neuroplasticity",
+        icon: "🌱",
+        offset: "offset-right",
+        bonusCoins: 50,
+        questions: [
+          {
+            question: "What is neuroplasticity?",
+            options: [
+              "The brain's ability to reorganize and strengthen connections",
+              "A surgical implant",
+              "The skull becoming flexible",
+              "Neurons turning into plastic"
+            ],
+            answer: "The brain's ability to reorganize and strengthen connections",
+            explanation: "Learning new skills, practicing, and recovering from injury rely on plasticity."
+          },
+          {
+            question: "What is 'synaptic pruning'?",
+            options: [
+              "Removing weak, unused connections to make the brain more efficient",
+              "Cutting out the frontal lobe",
+              "Adding extra hemispheres",
+              "Blocking all dopamine"
+            ],
+            answer: "Removing weak, unused connections to make the brain more efficient",
+            explanation: "Like trimming a tree, pruning streamlines circuits during childhood and adolescence."
+          },
+          {
+            question: "True or false: Adult brains can still change connections when learning new skills.",
+            options: ["True", "False — plasticity stops at age 5", "Only in the spinal cord", "Only with surgery"],
+            answer: "True",
+            explanation: "Plasticity is highest in youth, but your brain stays adaptable throughout life."
+          }
+        ]
+      },
+      {
+        id: 20,
+        title: "Final Mastery",
+        icon: "🏆",
+        offset: "center",
+        bonusCoins: 100,
+        questions: [
+          {
+            question: "Damage to Broca's area mainly affects:",
+            options: ["Speech production", "Color vision", "Heart rate", "Balance"],
+            answer: "Speech production",
+            explanation: "People with Broca's aphasia often understand speech well but struggle to speak fluently."
+          },
+          {
+            question: "Which disease is characterized by amyloid plaques and tau tangles?",
+            options: ["Alzheimer's disease", "Concussion", "Bell's palsy", "Vertigo"],
+            answer: "Alzheimer's disease",
+            explanation: "These protein buildups disrupt communication and gradually damage memory networks."
+          },
+          {
+            question: "Which imaging method measures brain activity by tracking blood oxygen changes?",
+            options: ["fMRI", "X-ray", "Ultrasound of the knee", "Stethoscope"],
+            answer: "fMRI",
+            explanation: "Functional MRI detects where active brain areas draw extra oxygenated blood."
+          },
+          {
+            question: "A sudden burst of abnormal, synchronized electrical activity in the brain causes:",
+            options: ["A seizure", "Color blindness", "A reflex arc", "Myelination"],
+            answer: "A seizure",
+            explanation: "When excitation and inhibition lose balance, neurons can fire excessively together."
+          },
+          {
+            question: "Which principle explains how practice physically strengthens a brain pathway?",
+            options: ["Long-term potentiation (LTP)", "All-or-none law", "Blind spot filling", "Refractory period"],
+            answer: "Long-term potentiation (LTP)",
+            explanation: "Repeated firing makes synapses respond more strongly in the future."
+          }
+        ]
+      }
+    ]
   }
 ];
 
-let currentIndex = 0;
-let xp = 0;
-let streak = 0;
-let correctCount = 0;
+// Flatten all levels for easy unlocking checks
+const ALL_LEVELS = UNITS.flatMap((u) => u.levels);
 
+// ===== SHOP ITEMS =====
+const SHOP_ITEMS = [
+  { id: "hat-beanie", name: "Brain Beanie", slot: "hat", price: 40, emoji: "🧶" },
+  { id: "hat-grad", name: "Scholar Cap", slot: "hat", price: 90, emoji: "🎓" },
+  { id: "hat-crown", name: "Gold Crown", slot: "hat", price: 150, emoji: "👑" },
+  { id: "eyes-glasses", name: "Lab Glasses", slot: "eyes", price: 35, emoji: "👓" },
+  { id: "eyes-shades", name: "Cool Shades", slot: "eyes", price: 65, emoji: "🕶️" },
+  { id: "outfit-labcoat", name: "Lab Coat", slot: "outfit", price: 60, emoji: "🥼" },
+  { id: "outfit-hoodie", name: "Teal Hoodie", slot: "outfit", price: 80, emoji: "🧥" },
+  { id: "outfit-scarf", name: "Cozy Scarf", slot: "outfit", price: 45, emoji: "🧣" }
+];
+
+// ===== SAVE STATE (localStorage) =====
+const STORAGE_KEY = "neuroquest_save_v2";
+
+function getDateKey(dateObj) {
+  const y = dateObj.getFullYear();
+  const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+  const d = String(dateObj.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function getTodayKey() {
+  return getDateKey(new Date());
+}
+
+function getYesterdayKey() {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return getDateKey(d);
+}
+
+function loadState() {
+  const fallback = {
+    coins: 0,
+    streak: 0,
+    lastPlayDate: null,
+    completedLevels: [],
+    ownedItems: [],
+    equipped: { hat: null, eyes: null, outfit: null }
+  };
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return { ...fallback, ...parsed, equipped: { ...fallback.equipped, ...(parsed.equipped || {}) } };
+  } catch {
+    return fallback;
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function refreshStreakIfExpired() {
+  const today = getTodayKey();
+  const yesterday = getYesterdayKey();
+  if (state.lastPlayDate && state.lastPlayDate !== today && state.lastPlayDate !== yesterday) {
+    state.streak = 0;
+    saveState();
+  }
+}
+
+let state = loadState();
+refreshStreakIfExpired();
+
+// ===== DOM ELEMENTS =====
+const streakCountEl = document.getElementById("streak-count");
+const coinCountEl = document.getElementById("coin-count");
+const mapScreen = document.getElementById("map-screen");
+const shopScreen = document.getElementById("shop-screen");
+const quizScreen = document.getElementById("quiz-screen");
+const resultScreen = document.getElementById("result-screen");
+const bottomNav = document.getElementById("bottom-nav");
+const levelPathEl = document.getElementById("level-path");
+const miniAvatarEl = document.getElementById("mini-avatar");
+const shopAvatarEl = document.getElementById("shop-avatar");
+const shopGridEl = document.getElementById("shop-grid");
+
+const quizLevelLabel = document.getElementById("quiz-level-label");
 const questionText = document.getElementById("question-text");
 const optionsContainer = document.getElementById("options-container");
 const feedbackBox = document.getElementById("feedback-box");
+const feedbackTitle = document.getElementById("feedback-title");
 const feedbackText = document.getElementById("feedback-text");
 const nextBtn = document.getElementById("next-btn");
 const progressBar = document.getElementById("progress-bar");
-const xpDisplay = document.getElementById("xp");
-const streakDisplay = document.getElementById("streak");
-const quizScreen = document.getElementById("quiz-screen");
-const resultScreen = document.getElementById("result-screen");
-const finalScore = document.getElementById("final-score");
-const restartBtn = document.getElementById("restart-btn");
+const quitQuizBtn = document.getElementById("quit-quiz-btn");
+
+const resultTitle = document.getElementById("result-title");
+const resultSummary = document.getElementById("result-summary");
+const rewardCoins = document.getElementById("reward-coins");
+const rewardStreak = document.getElementById("reward-streak");
+const streakNote = document.getElementById("streak-note");
+const backToMapBtn = document.getElementById("back-to-map-btn");
+
+let activeLevel = null;
+let currentIndex = 0;
+let correctCount = 0;
+let sessionCoins = 0;
+let activeShopFilter = "all";
+
+// ===== AVATAR SVG =====
+function renderAvatarSVG() {
+  const { hat, eyes, outfit } = state.equipped;
+
+  let outfitSVG = `<path d="M28 112 C28 90, 42 84, 60 84 C78 84, 92 90, 92 112 L92 120 L28 120 Z" fill="#94a3b8"/>`;
+  if (outfit === "outfit-labcoat") {
+    outfitSVG = `
+      <path d="M28 112 C28 90, 42 84, 60 84 C78 84, 92 90, 92 112 L92 120 L28 120 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="55" y="84" width="10" height="36" fill="#0d9488"/>
+      <path d="M44 85 L55 104 L48 110 L38 90 Z" fill="#f1f5f9"/>
+      <path d="M76 85 L65 104 L72 110 L82 90 Z" fill="#f1f5f9"/>
+    `;
+  } else if (outfit === "outfit-hoodie") {
+    outfitSVG = `
+      <path d="M26 114 C26 90, 42 84, 60 84 C78 84, 94 90, 94 114 L94 120 L26 120 Z" fill="#14b8a6"/>
+      <path d="M48 84 Q60 98 72 84" fill="none" stroke="#0f766e" stroke-width="3"/>
+      <line x1="53" y1="92" x2="53" y2="108" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="67" y1="92" x2="67" y2="108" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    `;
+  } else if (outfit === "outfit-scarf") {
+    outfitSVG = `
+      <path d="M28 112 C28 90, 42 84, 60 84 C78 84, 92 90, 92 112 L92 120 L28 120 Z" fill="#64748b"/>
+      <rect x="34" y="81" width="52" height="14" rx="7" fill="#f97316"/>
+      <rect x="66" y="88" width="12" height="24" rx="5" fill="#ea580c"/>
+    `;
+  }
+
+  let eyesSVG = `
+    <circle cx="48" cy="58" r="4.5" fill="#2b2926"/>
+    <circle cx="72" cy="58" r="4.5" fill="#2b2926"/>
+  `;
+  if (eyes === "eyes-glasses") {
+    eyesSVG += `
+      <circle cx="48" cy="58" r="10" fill="none" stroke="#2b2926" stroke-width="3"/>
+      <circle cx="72" cy="58" r="10" fill="none" stroke="#2b2926" stroke-width="3"/>
+      <line x1="58" y1="58" x2="62" y2="58" stroke="#2b2926" stroke-width="3"/>
+    `;
+  } else if (eyes === "eyes-shades") {
+    eyesSVG = `
+      <rect x="36" y="50" width="21" height="15" rx="5" fill="#1e293b"/>
+      <rect x="63" y="50" width="21" height="15" rx="5" fill="#1e293b"/>
+      <line x1="57" y1="55" x2="63" y2="55" stroke="#1e293b" stroke-width="3"/>
+      <line x1="40" y1="54" x2="45" y2="54" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+      <line x1="67" y1="54" x2="72" y2="54" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+    `;
+  }
+
+  let hatSVG = "";
+  if (hat === "hat-beanie") {
+    hatSVG = `
+      <path d="M31 44 C31 20, 89 20, 89 44 Z" fill="#f472b6"/>
+      <rect x="28" y="38" width="64" height="11" rx="5.5" fill="#ec4899"/>
+      <circle cx="60" cy="19" r="7" fill="#ec4899"/>
+    `;
+  } else if (hat === "hat-grad") {
+    hatSVG = `
+      <polygon points="60,12 96,26 60,38 24,26" fill="#1e293b"/>
+      <rect x="42" y="31" width="36" height="10" rx="3" fill="#0f172a"/>
+      <line x1="88" y1="29" x2="88" y2="48" stroke="#f59e0b" stroke-width="3"/>
+      <circle cx="88" cy="49" r="4" fill="#f59e0b"/>
+    `;
+  } else if (hat === "hat-crown") {
+    hatSVG = `
+      <polygon points="34,40 38,18 50,30 60,12 70,30 82,18 86,40" fill="#f59e0b" stroke="#d97706" stroke-width="2"/>
+      <circle cx="60" cy="31" r="3.5" fill="#ef4444"/>
+    `;
+  }
+
+  return `
+    <svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="120" height="120" rx="60" fill="#e0f2fe"/>
+      ${outfitSVG}
+      <circle cx="60" cy="58" r="28" fill="#fed7aa"/>
+      <circle cx="40" cy="65" r="4.5" fill="#fb923c" opacity="0.35"/>
+      <circle cx="80" cy="65" r="4.5" fill="#fb923c" opacity="0.35"/>
+      ${eyesSVG}
+      <path d="M51 71 Q60 79 69 71" fill="none" stroke="#2b2926" stroke-width="3" stroke-linecap="round"/>
+      ${hatSVG}
+    </svg>
+  `;
+}
+
+// ===== UI UPDATES =====
+function updateHeader() {
+  streakCountEl.textContent = state.streak;
+  coinCountEl.textContent = state.coins;
+  miniAvatarEl.innerHTML = renderAvatarSVG();
+  shopAvatarEl.innerHTML = renderAvatarSVG();
+}
+
+function showScreen(name) {
+  mapScreen.classList.add("hidden");
+  shopScreen.classList.add("hidden");
+  quizScreen.classList.add("hidden");
+  resultScreen.classList.add("hidden");
+
+  document.querySelectorAll(".nav-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.screen === name);
+  });
+
+  if (name === "map") {
+    mapScreen.classList.remove("hidden");
+    bottomNav.classList.remove("hidden");
+    renderLevelPath();
+  } else if (name === "shop") {
+    shopScreen.classList.remove("hidden");
+    bottomNav.classList.remove("hidden");
+    renderShop();
+  } else if (name === "quiz") {
+    quizScreen.classList.remove("hidden");
+    bottomNav.classList.add("hidden");
+  } else if (name === "result") {
+    resultScreen.classList.remove("hidden");
+    bottomNav.classList.add("hidden");
+  }
+  updateHeader();
+}
+
+function renderLevelPath() {
+  levelPathEl.innerHTML = "";
+
+  UNITS.forEach((unit) => {
+    const doneInUnit = unit.levels.filter((l) => state.completedLevels.includes(l.id)).length;
+
+    const section = document.createElement("div");
+    section.className = "unit-section";
+
+    const card = document.createElement("div");
+    card.className = "unit-card";
+    card.style.background = unit.color;
+    card.innerHTML = `
+      <p class="unit-kicker">${unit.kicker}</p>
+      <h2 class="unit-title">${unit.title}</h2>
+      <p class="unit-desc">${unit.desc}</p>
+      <span class="unit-progress-pill">${doneInUnit} / ${unit.levels.length} completed</span>
+    `;
+
+    const nodes = document.createElement("div");
+    nodes.className = "unit-nodes";
+
+    unit.levels.forEach((level) => {
+      const globalIndex = ALL_LEVELS.findIndex((l) => l.id === level.id);
+      const isCompleted = state.completedLevels.includes(level.id);
+      const isUnlocked = globalIndex === 0 || state.completedLevels.includes(ALL_LEVELS[globalIndex - 1].id);
+
+      const wrap = document.createElement("div");
+      wrap.className = `level-node-wrap ${level.offset}`;
+
+      const btn = document.createElement("button");
+      btn.className = `level-btn ${isCompleted ? "completed" : isUnlocked ? "unlocked" : "locked"}`;
+      if (isUnlocked && !isCompleted) {
+        btn.style.background = unit.color;
+      }
+      btn.disabled = !isUnlocked;
+      btn.textContent = isUnlocked ? level.icon : "🔒";
+      btn.addEventListener("click", () => startLevel(level));
+
+      const label = document.createElement("p");
+      label.className = "level-label";
+      label.textContent = `Level ${level.id}: ${level.title}`;
+
+      const sub = document.createElement("p");
+      sub.className = "level-sub";
+      sub.textContent = isCompleted
+        ? "Completed ★"
+        : isUnlocked
+          ? `${level.questions.length} Qs · +${level.bonusCoins} bonus`
+          : "Locked";
+
+      wrap.appendChild(btn);
+      wrap.appendChild(label);
+      wrap.appendChild(sub);
+      nodes.appendChild(wrap);
+    });
+
+    section.appendChild(card);
+    section.appendChild(nodes);
+    levelPathEl.appendChild(section);
+  });
+}
+
+function renderShop() {
+  shopGridEl.innerHTML = "";
+  const items = activeShopFilter === "all"
+    ? SHOP_ITEMS
+    : SHOP_ITEMS.filter((item) => item.slot === activeShopFilter);
+
+  items.forEach((item) => {
+    const owned = state.ownedItems.includes(item.id);
+    const isEquipped = state.equipped[item.slot] === item.id;
+
+    const card = document.createElement("div");
+    card.className = `shop-card ${isEquipped ? "equipped" : ""}`;
+    card.innerHTML = `
+      <div class="item-emoji">${item.emoji}</div>
+      <div class="item-name">${item.name}</div>
+      <div class="item-slot">${item.slot}</div>
+    `;
+
+    const btn = document.createElement("button");
+    if (isEquipped) {
+      btn.className = "shop-action-btn equipped";
+      btn.textContent = "Equipped ✓";
+      btn.addEventListener("click", () => {
+        state.equipped[item.slot] = null;
+        saveState();
+        updateHeader();
+        renderShop();
+      });
+    } else if (owned) {
+      btn.className = "shop-action-btn equip";
+      btn.textContent = "Wear";
+      btn.addEventListener("click", () => {
+        state.equipped[item.slot] = item.id;
+        saveState();
+        updateHeader();
+        renderShop();
+      });
+    } else {
+      btn.className = "shop-action-btn buy";
+      btn.textContent = `🪙 ${item.price}`;
+      btn.disabled = state.coins < item.price;
+      btn.addEventListener("click", () => {
+        if (state.coins >= item.price) {
+          state.coins -= item.price;
+          state.ownedItems.push(item.id);
+          state.equipped[item.slot] = item.id;
+          saveState();
+          updateHeader();
+          renderShop();
+        }
+      });
+    }
+
+    card.appendChild(btn);
+    shopGridEl.appendChild(card);
+  });
+}
+
+// ===== QUIZ LOGIC =====
+function startLevel(level) {
+  activeLevel = level;
+  currentIndex = 0;
+  correctCount = 0;
+  sessionCoins = 0;
+  quizLevelLabel.textContent = `Level ${level.id} · ${level.title}`;
+  showScreen("quiz");
+  loadQuestion();
+}
 
 function loadQuestion() {
-  const current = questions[currentIndex];
-  questionText.textContent = current.question;
+  const q = activeLevel.questions[currentIndex];
+  questionText.textContent = q.question;
   optionsContainer.innerHTML = "";
   feedbackBox.className = "feedback hidden";
 
-  const progressPercent = (currentIndex / questions.length) * 100;
-  progressBar.style.width = `${progressPercent}%`;
+  const pct = (currentIndex / activeLevel.questions.length) * 100;
+  progressBar.style.width = `${pct}%`;
 
-  current.options.forEach((option) => {
+  q.options.forEach((opt) => {
     const btn = document.createElement("button");
-    btn.textContent = option;
     btn.className = "option-btn";
-    btn.addEventListener("click", () => checkAnswer(btn, option));
+    btn.textContent = opt;
+    btn.addEventListener("click", () => checkAnswer(btn, opt));
     optionsContainer.appendChild(btn);
   });
 }
 
-function checkAnswer(selectedBtn, chosenOption) {
-  const current = questions[currentIndex];
-  const allButtons = optionsContainer.querySelectorAll(".option-btn");
+function checkAnswer(selectedBtn, chosen) {
+  const q = activeLevel.questions[currentIndex];
+  const allBtns = optionsContainer.querySelectorAll(".option-btn");
 
-  allButtons.forEach((btn) => {
+  allBtns.forEach((btn) => {
     btn.disabled = true;
-    if (btn.textContent === current.answer) {
+    if (btn.textContent === q.answer) {
       btn.classList.add("correct");
     }
   });
 
-  if (chosenOption === current.answer) {
-    xp += 10;
-    streak += 1;
+  if (chosen === q.answer) {
     correctCount += 1;
+    sessionCoins += 10;
     feedbackBox.className = "feedback correct";
-    feedbackText.textContent = `Correct! +10 XP. ${current.explanation}`;
+    feedbackTitle.textContent = "Nice! +10 coins";
+    feedbackText.textContent = q.explanation;
   } else {
     selectedBtn.classList.add("wrong");
-    streak = 0;
     feedbackBox.className = "feedback wrong";
-    feedbackText.textContent = `Not quite — it's the ${current.answer}. ${current.explanation}`;
+    feedbackTitle.textContent = `Answer: ${q.answer}`;
+    feedbackText.textContent = q.explanation;
   }
-
-  xpDisplay.textContent = `⚡ ${xp} XP`;
-  streakDisplay.textContent = `🔥 ${streak}`;
 }
 
+function finishLevel() {
+  progressBar.style.width = "100%";
+
+  const totalEarned = sessionCoins + activeLevel.bonusCoins;
+  state.coins += totalEarned;
+
+  if (!state.completedLevels.includes(activeLevel.id)) {
+    state.completedLevels.push(activeLevel.id);
+  }
+
+  const today = getTodayKey();
+  const yesterday = getYesterdayKey();
+  let streakMsg = "";
+
+  if (state.lastPlayDate === today) {
+    streakMsg = "You already extended your streak today — come back tomorrow to keep it going!";
+  } else if (state.lastPlayDate === yesterday) {
+    state.streak += 1;
+    state.lastPlayDate = today;
+    streakMsg = "Streak extended for today! 🔥";
+  } else {
+    state.streak = 1;
+    state.lastPlayDate = today;
+    streakMsg = "Daily streak started! Come back tomorrow for Day 2.";
+  }
+
+  saveState();
+
+  resultTitle.textContent = `Level ${activeLevel.id} Complete!`;
+  resultSummary.textContent = `You got ${correctCount} out of ${activeLevel.questions.length} right (+${activeLevel.bonusCoins} bonus coins).`;
+  rewardCoins.textContent = `🪙 +${totalEarned}`;
+  rewardStreak.textContent = `🔥 ${state.streak}`;
+  streakNote.textContent = streakMsg;
+
+  showScreen("result");
+}
+
+// ===== EVENT LISTENERS =====
 nextBtn.addEventListener("click", () => {
   currentIndex += 1;
-  if (currentIndex < questions.length) {
+  if (currentIndex < activeLevel.questions.length) {
     loadQuestion();
   } else {
-    progressBar.style.width = "100%";
-    quizScreen.classList.add("hidden");
-    feedbackBox.className = "feedback hidden";
-    resultScreen.classList.remove("hidden");
-    finalScore.textContent = `You got ${correctCount} out of ${questions.length} right and earned ${xp} XP!`;
+    finishLevel();
   }
 });
 
-restartBtn.addEventListener("click", () => {
-  currentIndex = 0;
-  xp = 0;
-  streak = 0;
-  correctCount = 0;
-  xpDisplay.textContent = "⚡ 0 XP";
-  streakDisplay.textContent = "🔥 0";
-  resultScreen.classList.add("hidden");
-  quizScreen.classList.remove("hidden");
-  loadQuestion();
+quitQuizBtn.addEventListener("click", () => showScreen("map"));
+backToMapBtn.addEventListener("click", () => showScreen("map"));
+miniAvatarEl.addEventListener("click", () => showScreen("shop"));
+
+document.querySelectorAll(".nav-btn").forEach((btn) => {
+  btn.addEventListener("click", () => showScreen(btn.dataset.screen));
 });
 
-loadQuestion();
+document.querySelectorAll(".filter-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeShopFilter = btn.dataset.slot;
+    renderShop();
+  });
+});
+
+showScreen("map");
