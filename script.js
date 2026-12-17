@@ -1295,3 +1295,299 @@ quitLessonBtn.addEventListener("click", () => {
   lessonScreen.classList.add("hidden");
   showScreen("map");
 });
+// ===== EXTENDED AVATAR CUSTOMIZATION =====
+const SKIN_TONES = {
+  "skin-fair": "#fde2d2",
+  "skin-light": "#f7cba8",
+  "skin-tan": "#e0a97d",
+  "skin-medium": "#b97a4f",
+  "skin-deep": "#7b4a2d"
+};
+
+const HAIR_COLORS = {
+  "hc-black": "#1f2328",
+  "hc-brown": "#5c3b28",
+  "hc-blonde": "#e6b85c",
+  "hc-auburn": "#9e472a",
+  "hc-teal": "#0d9488",
+  "hc-lavender": "#8b5cf6"
+};
+
+const BG_COLORS = {
+  "bg-sky": "#e0f2fe",
+  "bg-mint": "#dcfce7",
+  "bg-peach": "#ffedd5",
+  "bg-lavender": "#ede9fe",
+  "bg-night": "#1e293b"
+};
+
+// Add new items to SHOP_ITEMS
+const EXTRA_ITEMS = [
+  // Skin tones (free)
+  { id: "skin-fair", name: "Fair", slot: "skin", price: 0, swatch: SKIN_TONES["skin-fair"] },
+  { id: "skin-light", name: "Warm Light", slot: "skin", price: 0, swatch: SKIN_TONES["skin-light"] },
+  { id: "skin-tan", name: "Golden Tan", slot: "skin", price: 0, swatch: SKIN_TONES["skin-tan"] },
+  { id: "skin-medium", name: "Medium", slot: "skin", price: 0, swatch: SKIN_TONES["skin-medium"] },
+  { id: "skin-deep", name: "Deep", slot: "skin", price: 0, swatch: SKIN_TONES["skin-deep"] },
+
+  // Hairstyles
+  { id: "hair-short", name: "Short Crop", slot: "hair", price: 0, emoji: "💇" },
+  { id: "hair-curly", name: "Curly Puff", slot: "hair", price: 0, emoji: "🧑‍🦱" },
+  { id: "hair-bob", name: "Wavy Bob", slot: "hair", price: 25, emoji: "👩" },
+  { id: "hair-ponytail", name: "Ponytail", slot: "hair", price: 30, emoji: "👱‍♀️" },
+  { id: "hair-bun", name: "Top Bun", slot: "hair", price: 35, emoji: "🩰" },
+  { id: "hair-spiky", name: "Spiky", slot: "hair", price: 30, emoji: "⚡" },
+
+  // Hair colors
+  { id: "hc-black", name: "Black", slot: "hairColor", price: 0, swatch: HAIR_COLORS["hc-black"] },
+  { id: "hc-brown", name: "Brown", slot: "hairColor", price: 0, swatch: HAIR_COLORS["hc-brown"] },
+  { id: "hc-blonde", name: "Blonde", slot: "hairColor", price: 0, swatch: HAIR_COLORS["hc-blonde"] },
+  { id: "hc-auburn", name: "Auburn", slot: "hairColor", price: 20, swatch: HAIR_COLORS["hc-auburn"] },
+  { id: "hc-teal", name: "Teal Dye", slot: "hairColor", price: 45, swatch: HAIR_COLORS["hc-teal"] },
+  { id: "hc-lavender", name: "Lavender Dye", slot: "hairColor", price: 45, swatch: HAIR_COLORS["hc-lavender"] },
+
+  // Backdrops
+  { id: "bg-sky", name: "Sky", slot: "bg", price: 0, swatch: BG_COLORS["bg-sky"] },
+  { id: "bg-mint", name: "Mint", slot: "bg", price: 20, swatch: BG_COLORS["bg-mint"] },
+  { id: "bg-peach", name: "Peach", slot: "bg", price: 20, swatch: BG_COLORS["bg-peach"] },
+  { id: "bg-lavender", name: "Lavender", slot: "bg", price: 25, swatch: BG_COLORS["bg-lavender"] },
+  { id: "bg-night", name: "Midnight", slot: "bg", price: 35, swatch: BG_COLORS["bg-night"] }
+];
+
+SHOP_ITEMS.push(...EXTRA_ITEMS);
+
+// Ensure defaults exist on older saves
+state.equipped = {
+  skin: "skin-light",
+  hair: "hair-short",
+  hairColor: "hc-brown",
+  bg: "bg-sky",
+  hat: null,
+  eyes: null,
+  outfit: null,
+  ...state.equipped
+};
+saveState();
+
+// Required slots can't be unequipped to blank
+const REQUIRED_SLOTS = new Set(["skin", "hair", "hairColor", "bg"]);
+
+// Override renderAvatarSVG with layered skin, hair, outfit, face, eyewear, hat
+renderAvatarSVG = function () {
+  const { skin, hair, hairColor, bg, hat, eyes, outfit } = state.equipped;
+  const skinFill = SKIN_TONES[skin] || SKIN_TONES["skin-light"];
+  const hairFill = HAIR_COLORS[hairColor] || HAIR_COLORS["hc-brown"];
+  const bgFill = BG_COLORS[bg] || BG_COLORS["bg-sky"];
+
+  // Back hair layer (behind head & neck)
+  let backHairSVG = "";
+  if (hair === "hair-bob") {
+    backHairSVG = `<path d="M27 56 C25 82, 34 90, 44 90 L76 90 C86 90, 95 82, 93 56 Z" fill="${hairFill}"/>`;
+  } else if (hair === "hair-ponytail") {
+    backHairSVG = `
+      <ellipse cx="90" cy="52" rx="11" ry="18" transform="rotate(18 90 52)" fill="${hairFill}"/>
+      <circle cx="85" cy="39" r="5" fill="#f472b6"/>
+    `;
+  } else if (hair === "hair-bun") {
+    backHairSVG = `<circle cx="60" cy="24" r="14" fill="${hairFill}"/>`;
+  } else if (hair === "hair-curly") {
+    backHairSVG = `
+      <circle cx="33" cy="48" r="12" fill="${hairFill}"/>
+      <circle cx="87" cy="48" r="12" fill="${hairFill}"/>
+      <circle cx="42" cy="31" r="13" fill="${hairFill}"/>
+      <circle cx="78" cy="31" r="13" fill="${hairFill}"/>
+      <circle cx="60" cy="26" r="15" fill="${hairFill}"/>
+    `;
+  }
+
+  // Front hair layer (bangs / crown)
+  let frontHairSVG = "";
+  if (hair === "hair-short" || hair === "hair-ponytail" || hair === "hair-bun") {
+    frontHairSVG = `
+      <path d="M31 54 C30 28, 90 28, 89 54 C82 40, 70 38, 60 40 C48 38, 38 40, 31 54 Z" fill="${hairFill}"/>
+    `;
+  } else if (hair === "hair-bob") {
+    frontHairSVG = `
+      <path d="M29 58 C28 27, 92 27, 91 58 C84 42, 72 39, 60 42 C48 39, 36 42, 29 58 Z" fill="${hairFill}"/>
+    `;
+  } else if (hair === "hair-curly") {
+    frontHairSVG = `
+      <circle cx="40" cy="39" r="9" fill="${hairFill}"/>
+      <circle cx="53" cy="34" r="10" fill="${hairFill}"/>
+      <circle cx="67" cy="34" r="10" fill="${hairFill}"/>
+      <circle cx="80" cy="39" r="9" fill="${hairFill}"/>
+    `;
+  } else if (hair === "hair-spiky") {
+    frontHairSVG = `
+      <path d="M31 54 L36 28 L47 38 L58 20 L68 37 L80 24 L89 54 C82 42, 70 40, 60 42 C48 40, 38 42, 31 54 Z" fill="${hairFill}"/>
+    `;
+  }
+
+  // Outfit layer
+  let outfitSVG = `<path d="M28 112 C28 90, 42 84, 60 84 C78 84, 92 90, 92 112 L92 120 L28 120 Z" fill="#94a3b8"/>`;
+  if (outfit === "outfit-labcoat") {
+    outfitSVG = `
+      <path d="M28 112 C28 90, 42 84, 60 84 C78 84, 92 90, 92 112 L92 120 L28 120 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="55" y="84" width="10" height="36" fill="#0d9488"/>
+      <path d="M44 85 L55 104 L48 110 L38 90 Z" fill="#f1f5f9"/>
+      <path d="M76 85 L65 104 L72 110 L82 90 Z" fill="#f1f5f9"/>
+    `;
+  } else if (outfit === "outfit-hoodie") {
+    outfitSVG = `
+      <path d="M26 114 C26 90, 42 84, 60 84 C78 84, 94 90, 94 114 L94 120 L26 120 Z" fill="#14b8a6"/>
+      <path d="M48 84 Q60 98 72 84" fill="none" stroke="#0f766e" stroke-width="3"/>
+      <line x1="53" y1="92" x2="53" y2="108" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="67" y1="92" x2="67" y2="108" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    `;
+  } else if (outfit === "outfit-scarf") {
+    outfitSVG = `
+      <path d="M28 112 C28 90, 42 84, 60 84 C78 84, 92 90, 92 112 L92 120 L28 120 Z" fill="#64748b"/>
+      <rect x="34" y="81" width="52" height="14" rx="7" fill="#f97316"/>
+      <rect x="66" y="88" width="12" height="24" rx="5" fill="#ea580c"/>
+    `;
+  }
+
+  // Eyes / Eyewear layer
+  let eyesSVG = `
+    <circle cx="48" cy="59" r="4.2" fill="#2b2926"/>
+    <circle cx="72" cy="59" r="4.2" fill="#2b2926"/>
+    <circle cx="49.5" cy="57.5" r="1.4" fill="#ffffff"/>
+    <circle cx="73.5" cy="57.5" r="1.4" fill="#ffffff"/>
+  `;
+  if (eyes === "eyes-glasses") {
+    eyesSVG += `
+      <circle cx="48" cy="59" r="10" fill="none" stroke="#2b2926" stroke-width="3"/>
+      <circle cx="72" cy="59" r="10" fill="none" stroke="#2b2926" stroke-width="3"/>
+      <line x1="58" y1="59" x2="62" y2="59" stroke="#2b2926" stroke-width="3"/>
+    `;
+  } else if (eyes === "eyes-shades") {
+    eyesSVG = `
+      <rect x="36" y="51" width="21" height="15" rx="5" fill="#1e293b"/>
+      <rect x="63" y="51" width="21" height="15" rx="5" fill="#1e293b"/>
+      <line x1="57" y1="56" x2="63" y2="56" stroke="#1e293b" stroke-width="3"/>
+      <line x1="40" y1="55" x2="45" y2="55" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+      <line x1="67" y1="55" x2="72" y2="55" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+    `;
+  }
+
+  // Hat layer (hides top bun gently if wearing a hat)
+  let hatSVG = "";
+  if (hat === "hat-beanie") {
+    hatSVG = `
+      <path d="M31 44 C31 20, 89 20, 89 44 Z" fill="#f472b6"/>
+      <rect x="28" y="38" width="64" height="11" rx="5.5" fill="#ec4899"/>
+      <circle cx="60" cy="19" r="7" fill="#ec4899"/>
+    `;
+  } else if (hat === "hat-grad") {
+    hatSVG = `
+      <polygon points="60,12 96,26 60,38 24,26" fill="#1e293b"/>
+      <rect x="42" y="31" width="36" height="10" rx="3" fill="#0f172a"/>
+      <line x1="88" y1="29" x2="88" y2="48" stroke="#f59e0b" stroke-width="3"/>
+      <circle cx="88" cy="49" r="4" fill="#f59e0b"/>
+    `;
+  } else if (hat === "hat-crown") {
+    hatSVG = `
+      <polygon points="34,40 38,18 50,30 60,12 70,30 82,18 86,40" fill="#f59e0b" stroke="#d97706" stroke-width="2"/>
+      <circle cx="60" cy="31" r="3.5" fill="#ef4444"/>
+    `;
+  }
+
+  return `
+    <svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="120" height="120" rx="60" fill="${bgFill}"/>
+      ${backHairSVG}
+      ${outfitSVG}
+      <circle cx="32" cy="60" r="6" fill="${skinFill}"/>
+      <circle cx="88" cy="60" r="6" fill="${skinFill}"/>
+      <circle cx="60" cy="58" r="28" fill="${skinFill}"/>
+      <circle cx="41" cy="66" r="4.5" fill="#f97316" opacity="0.22"/>
+      <circle cx="79" cy="66" r="4.5" fill="#f97316" opacity="0.22"/>
+      ${eyesSVG}
+      <path d="M51 72 Q60 79 69 72" fill="none" stroke="#2b2926" stroke-width="2.8" stroke-linecap="round"/>
+      ${frontHairSVG}
+      ${hatSVG}
+    </svg>
+  `;
+};
+
+// Override renderShop to support free items & color swatches
+renderShop = function () {
+  shopGridEl.innerHTML = "";
+  const items = activeShopFilter === "all"
+    ? SHOP_ITEMS
+    : SHOP_ITEMS.filter((item) => item.slot === activeShopFilter);
+
+  const slotLabels = {
+    skin: "Skin Tone",
+    hair: "Hairstyle",
+    hairColor: "Hair Color",
+    hat: "Hat",
+    eyes: "Eyewear",
+    outfit: "Outfit",
+    bg: "Backdrop"
+  };
+
+  items.forEach((item) => {
+    const owned = item.price === 0 || state.ownedItems.includes(item.id);
+    const isEquipped = state.equipped[item.slot] === item.id;
+
+    const card = document.createElement("div");
+    card.className = `shop-card ${isEquipped ? "equipped" : ""}`;
+
+    const visual = item.swatch
+      ? `<div class="swatch-dot" style="background:${item.swatch};"></div>`
+      : `<div class="item-emoji">${item.emoji}</div>`;
+
+    card.innerHTML = `
+      ${visual}
+      <div class="item-name">${item.name}</div>
+      <div class="item-slot">${slotLabels[item.slot] || item.slot}</div>
+    `;
+
+    const btn = document.createElement("button");
+    if (isEquipped) {
+      btn.className = "shop-action-btn equipped";
+      btn.textContent = "Equipped ✓";
+      if (!REQUIRED_SLOTS.has(item.slot)) {
+        btn.addEventListener("click", () => {
+          state.equipped[item.slot] = null;
+          saveState();
+          updateHeader();
+          renderShop();
+        });
+      }
+    } else if (owned) {
+      btn.className = "shop-action-btn equip";
+      btn.textContent = item.price === 0 ? "Select" : "Wear";
+      btn.addEventListener("click", () => {
+        state.equipped[item.slot] = item.id;
+        saveState();
+        updateHeader();
+        renderShop();
+      });
+    } else {
+      btn.className = "shop-action-btn buy";
+      btn.textContent = `🪙 ${item.price}`;
+      btn.disabled = state.coins < item.price;
+      btn.addEventListener("click", () => {
+        if (state.coins >= item.price) {
+          state.coins -= item.price;
+          state.ownedItems.push(item.id);
+          state.equipped[item.slot] = item.id;
+          saveState();
+          updateHeader();
+          renderShop();
+        }
+      });
+    }
+
+    card.appendChild(btn);
+    shopGridEl.appendChild(card);
+  });
+};
+
+// Re-render with the upgraded avatar immediately
+updateHeader();
+if (!shopScreen.classList.contains("hidden")) {
+  renderShop();
+}
