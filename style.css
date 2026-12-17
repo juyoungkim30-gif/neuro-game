@@ -45,6 +45,7 @@ body {
   position: relative;
 }
 
+/* Top Bar */
 .top-bar {
   display: flex;
   justify-content: space-between;
@@ -84,6 +85,7 @@ body {
 .streak-pill { color: var(--orange); }
 .coin-pill { color: var(--amber-dark); }
 
+/* Screens */
 .screen {
   flex: 1;
   padding: 20px 18px 92px;
@@ -91,6 +93,7 @@ body {
 
 .hidden { display: none !important; }
 
+/* Map Screen */
 .map-top-row {
   display: flex;
   justify-content: space-between;
@@ -104,8 +107,8 @@ body {
 }
 
 .mini-avatar {
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   background: var(--bg);
   border-radius: 50%;
   border: 3px solid var(--border);
@@ -237,6 +240,7 @@ body {
   color: var(--muted);
 }
 
+/* Shop Screen */
 .shop-header h1 { font-size: 1.45rem; font-weight: 900; }
 
 .subtitle {
@@ -251,18 +255,27 @@ body {
   background: var(--bg);
   border: 2px solid var(--border);
   border-radius: 20px;
-  padding: 20px;
+  padding: 18px;
   display: flex;
   justify-content: center;
 }
 
-.shop-avatar { width: 148px; height: 148px; }
+.shop-avatar {
+  width: 170px;
+  height: 170px;
+}
 
 .shop-tabs {
   display: flex;
   gap: 8px;
   margin-bottom: 16px;
   overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.shop-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .filter-btn {
@@ -274,6 +287,8 @@ body {
   font-weight: 800;
   font-size: 0.85rem;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .filter-btn.active {
@@ -307,9 +322,17 @@ body {
   background: #f0fdfa;
 }
 
+.swatch-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  margin: 4px 0;
+}
+
 .item-emoji { font-size: 2rem; }
 .item-name { font-weight: 800; font-size: 0.95rem; }
-.item-slot { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+.item-slot { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
 
 .shop-action-btn {
   width: 100%;
@@ -326,6 +349,75 @@ body {
 .shop-action-btn.equip { background: var(--teal); color: #ffffff; border-bottom: 3px solid var(--teal-dark); }
 .shop-action-btn.equipped { background: var(--surface); color: var(--teal-dark); border: 2px solid var(--teal); }
 
+/* Lesson Cards */
+.lesson-card {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-bottom: 5px solid var(--border-dark);
+  border-radius: 20px;
+  padding: 24px 20px;
+  margin-bottom: 22px;
+}
+
+.lesson-step-pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--teal-dark);
+  background: #ccfbf1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.lesson-title {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.lesson-body {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.lesson-tip {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border-left: 4px solid var(--amber);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.lesson-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ghost-btn {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ghost-btn:hover { background: var(--bg); }
+
+/* Quiz */
 .quiz-top {
   display: flex;
   align-items: center;
@@ -429,6 +521,7 @@ body {
 .action-btn:active { transform: translateY(2px); }
 .feedback.wrong .action-btn { background: var(--coral); border-bottom-color: var(--coral-dark); }
 
+/* Result Screen */
 .result-card {
   text-align: center;
   padding: 28px 10px;
@@ -445,6 +538,7 @@ body {
 .reward-value { font-size: 1.3rem; font-weight: 900; }
 .streak-note { font-size: 0.88rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
 
+/* Bottom Navigation */
 .bottom-nav {
   position: fixed;
   bottom: 0;
@@ -482,80 +576,3 @@ body {
 }
 
 .nav-icon { font-size: 1.3rem; }
-/* Lesson Cards */
-.lesson-card {
-  background: var(--bg);
-  border: 2px solid var(--border);
-  border-bottom: 5px solid var(--border-dark);
-  border-radius: 20px;
-  padding: 24px 20px;
-  margin-bottom: 22px;
-}
-
-.lesson-step-pill {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--teal-dark);
-  background: #ccfbf1;
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 12px;
-}
-
-.lesson-title {
-  font-size: 1.45rem;
-  font-weight: 900;
-  color: var(--ink);
-  margin-bottom: 10px;
-}
-
-.lesson-body {
-  font-size: 1.02rem;
-  font-weight: 700;
-  line-height: 1.5;
-  color: var(--ink);
-}
-
-.lesson-tip {
-  margin-top: 16px;
-  padding: 12px 14px;
-  background: var(--surface);
-  border-left: 4px solid var(--amber);
-  border-radius: 10px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--muted);
-}
-
-.lesson-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.ghost-btn {
-  width: 100%;
-  padding: 11px 16px;
-  border-radius: 12px;
-  border: 2px solid var(--border);
-  background: transparent;
-  color: var(--muted);
-  font-size: 0.92rem;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.ghost-btn:hover {
-  background: var(--bg);
-}
-/* Color swatch previews in Shop */
-.swatch-dot {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 3px solid var(--border);
-  margin: 4px 0;
-}
