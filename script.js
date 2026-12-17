@@ -1139,3 +1139,159 @@ document.querySelectorAll(".filter-btn").forEach((btn) => {
 });
 
 showScreen("map");
+// ===== MINI-LESSONS FOR EACH LEVEL =====
+const LESSONS = {
+  1: [
+    { title: "Cerebellum", body: "Sits at the back base of your brain. It handles balance, posture, and smooth, coordinated movement.", tip: "Memory trick: Cerebellum = 'little brain' keeping you steady like a ballerina." },
+    { title: "Brainstem", body: "Connects the brain to the spinal cord and runs automatic survival jobs like breathing and heart rate.", tip: "You don't have to think to breathe—your brainstem handles it 24/7." },
+    { title: "Cerebral Cortex", body: "The wrinkly outer layer of the brain responsible for complex thinking, sensing, and movement.", tip: "All those folds pack way more brain surface area inside your skull." }
+  ],
+  2: [
+    { title: "Frontal & Parietal Lobes", body: "Frontal (front): planning, decisions, and impulse control. Parietal (top): touch, temperature, and pain.", tip: "Think: Frontal = Future plans; Parietal = Pressure & touch." },
+    { title: "Occipital & Temporal Lobes", body: "Occipital (back): vision. Temporal (sides, by your ears): hearing, voices, and language.", tip: "Eyes in the front, vision processor (occipital) in the back!" }
+  ],
+  3: [
+    { title: "Amygdala", body: "A tiny almond-shaped alarm system that processes fear and strong emotions.", tip: "It's what makes you jump when you hear a sudden loud noise." },
+    { title: "Hippocampus", body: "A seahorse-shaped structure that turns short-term experiences into long-term memories.", tip: "Fun fact: 'hippocampus' comes from the Greek word for seahorse." },
+    { title: "Thalamus", body: "The brain's relay station. Almost every sense (except smell) stops here before heading to the cortex.", tip: "Think of it like a mailroom sorting incoming signals." }
+  ],
+  4: [
+    { title: "Corpus Callosum", body: "A thick highway of nerve fibers linking the left and right hemispheres so they can talk to each other.", tip: "Without it, the two halves can't easily share what they see or learn." },
+    { title: "Crossed Wiring", body: "Most pathways cross over: your left hemisphere mostly runs the right side of your body, and vice versa.", tip: "Also, for most people, key speech areas live in the left hemisphere." }
+  ],
+  5: [
+    { title: "Dendrites & Axon", body: "Dendrites are branch-like receivers catching incoming messages. The axon is the long cable sending the signal out.", tip: "Direction of travel: Dendrites → Cell Body → Axon." },
+    { title: "Myelin Sheath", body: "A fatty coating wrapped around axons that insulates them and speeds up electrical signals.", tip: "Like plastic insulation around a charging cable—signals travel way faster." }
+  ],
+  6: [
+    { title: "Resting Potential & Sodium", body: "At rest, the inside of a neuron is slightly negative. When sodium (Na+) rushes in, it triggers an action potential.", tip: "Positive sodium flooding in flips the switch." },
+    { title: "All-or-None Law", body: "A neuron doesn't fire 'halfway.' Once the threshold is hit, it always fires at full strength—or not at all.", tip: "Just like pulling a light switch: it's either ON or OFF." }
+  ],
+  7: [
+    { title: "The Synaptic Cleft", body: "Neurons don't actually touch. Messages jump across a tiny gap called the synaptic cleft using chemicals called neurotransmitters.", tip: "Electrical inside the neuron → chemical across the gap." },
+    { title: "Vesicles & Reuptake", body: "Neurotransmitters sit in tiny sacs (vesicles) until released. Afterward, reuptake recycles leftovers back into the sending neuron.", tip: "Reuptake = cleaning up the gap after sending a message." }
+  ],
+  8: [
+    { title: "Glial Cells", body: "Support cells that nourish, protect, and insulate neurons so they can fire properly.", tip: "Neurons get the spotlight, but glia are the pit crew keeping everything running." },
+    { title: "Microglia & Oligodendrocytes", body: "Microglia act as immune defenders inside the brain. Oligodendrocytes build myelin in the brain and spinal cord.", tip: "Micro = tiny clean-up crew; Oligo = myelin makers in the CNS." }
+  ],
+  9: [
+    { title: "Dopamine", body: "Drives motivation, reward learning, and smooth movement. It spikes when something good surprises you.", tip: "It's more about 'wanting and chasing' than just pure happiness." },
+    { title: "Parkinson's Disease", body: "Happens when dopamine-producing neurons in the substantia nigra are lost, making movement slow and shaky.", tip: "Dopamine helps your motor circuits kick into gear." }
+  ],
+  10: [
+    { title: "Serotonin", body: "Helps regulate mood, sleep, and appetite. Most of your body's serotonin is actually made in the gut.", tip: "Brain serotonin and gut serotonin work separately, though both matter." },
+    { title: "SSRIs", body: "Selective Serotonin Reuptake Inhibitors block reuptake, keeping more serotonin available in the synapse.", tip: "More time in the gap = stronger signal." }
+  ],
+  11: [
+    { title: "Glutamate vs. GABA", body: "Glutamate is the brain's main gas pedal (excitatory). GABA is the main brake pedal (inhibitory).", tip: "Healthy brain function is a balance between Go (Glutamate) and Slow (GABA)." },
+    { title: "Acetylcholine", body: "Triggers skeletal muscles to contract and also plays a big role in attention and memory.", tip: "Every step you take uses acetylcholine at the muscle junction." }
+  ],
+  12: [
+    { title: "Agonists vs. Antagonists", body: "Agonists mimic or boost a neurotransmitter. Antagonists block receptors so the natural chemical can't bind.", tip: "Caffeine is an adenosine antagonist—it blocks the 'sleepy' signal." },
+    { title: "Tolerance", body: "Over time, the brain adapts to repeated substances by turning down receptor sensitivity, so more is needed for the same effect.", tip: "Your brain is always trying to maintain balance (homeostasis)." }
+  ],
+  13: [
+    { title: "Cones & Rods", body: "Cones detect color and sharp detail in bright light. Rods handle dim light and night vision.", tip: "Memory trick: C = Cones = Color." },
+    { title: "The Blind Spot", body: "Where the optic nerve leaves the eye, there are no photoreceptors. Your brain fills in the gap automatically.", tip: "The 'what' pathway heads to the temporal lobe to recognize objects and faces." }
+  ],
+  14: [
+    { title: "Cochlea", body: "A snail-shaped inner ear organ where fluid vibrations bend tiny hair cells to turn sound into electrical signals.", tip: "Those signals travel straight to the auditory cortex in the temporal lobe." },
+    { title: "Vestibular System", body: "Semicircular canals in your inner ear that sense head rotation and work with the cerebellum for balance.", tip: "That's why spinning around makes you feel dizzy even after you stop." }
+  ],
+  15: [
+    { title: "Nociceptors & Homunculus", body: "Nociceptors detect painful or harmful stimuli. Areas with tons of touch receptors—like your hands and lips—get the most brain space.", tip: "That lopsided body map is called the cortical homunculus." },
+    { title: "Spinal Reflexes", body: "When you touch something burning hot, your spinal cord pulls your hand back before the pain signal even finishes reaching your brain.", tip: "Fast shortcut = less injury." }
+  ],
+  16: [
+    { title: "Primary Motor Cortex", body: "Located on the rear strip of the frontal lobe, it sends commands down the spinal cord to move your muscles.", tip: "It sits right in front of the somatosensory (touch) strip." },
+    { title: "Basal Ganglia & Cerebellum", body: "Basal ganglia help start smooth, learned movements and habits. The cerebellum checks for errors in real time.", tip: "Think: Basal ganglia = launch; Cerebellum = fine-tune." }
+  ],
+  17: [
+    { title: "Procedural vs. Working Memory", body: "Procedural memory stores motor skills like riding a bike. Working memory holds info briefly in your prefrontal cortex.", tip: "Working memory = your brain's temporary scratchpad." },
+    { title: "Long-Term Potentiation (LTP)", body: "Repeatedly firing a circuit physically strengthens the synapses involved, making future signals stronger.", tip: "Neurons that fire together, wire together." }
+  ],
+  18: [
+    { title: "SCN & Circadian Rhythm", body: "The suprachiasmatic nucleus (SCN) in the hypothalamus uses light cues to act as your body's master clock.", tip: "Morning sunlight helps lock in when you feel awake and sleepy." },
+    { title: "REM Sleep", body: "Rapid Eye Movement sleep is when vivid dreams happen and the brain is super active while muscles relax.", tip: "Sleep consolidates memories and clears out metabolic waste." }
+  ],
+  19: [
+    { title: "Neuroplasticity", body: "Your brain's ability to reorganize and strengthen pathways in response to learning, practice, or recovery.", tip: "Plasticity is highest when you're young, but it never fully stops." },
+    { title: "Synaptic Pruning", body: "Your brain trims away weak, unused connections to make the remaining circuits faster and more efficient.", tip: "Like pruning a plant so the strongest branches grow better." }
+  ],
+  20: [
+    { title: "Broca's Area & Alzheimer's", body: "Broca's area drives speech production. Alzheimer's disease involves amyloid plaques and tau tangles that disrupt memory networks.", tip: "Aphasia affects language even when someone's thinking is still clear." },
+    { title: "fMRI & Seizures", body: "fMRI tracks brain activity through blood oxygen changes. Seizures happen when abnormal, synchronized firing overwhelms excitation/inhibition balance.", tip: "Final boss tip: remember LTP explains how practice strengthens pathways!" }
+  ]
+};
+
+const lessonScreen = document.getElementById("lesson-screen");
+const lessonProgressBar = document.getElementById("lesson-progress-bar");
+const lessonLevelLabel = document.getElementById("lesson-level-label");
+const lessonStepPill = document.getElementById("lesson-step-pill");
+const lessonTitle = document.getElementById("lesson-title");
+const lessonBody = document.getElementById("lesson-body");
+const lessonTip = document.getElementById("lesson-tip");
+const lessonNextBtn = document.getElementById("lesson-next-btn");
+const skipLessonBtn = document.getElementById("skip-lesson-btn");
+const quitLessonBtn = document.getElementById("quit-lesson-btn");
+
+let activeLessonCards = [];
+let lessonIndex = 0;
+
+function showLessonCard() {
+  const card = activeLessonCards[lessonIndex];
+  const total = activeLessonCards.length;
+  lessonStepPill.textContent = `Card ${lessonIndex + 1} of ${total}`;
+  lessonTitle.textContent = card.title;
+  lessonBody.textContent = card.body;
+  lessonTip.textContent = `💡 ${card.tip}`;
+  lessonProgressBar.style.width = `${((lessonIndex + 1) / total) * 100}%`;
+  lessonNextBtn.textContent = lessonIndex === total - 1 ? "Start Quiz" : "Next Card";
+}
+
+function beginQuizNow() {
+  lessonScreen.classList.add("hidden");
+  currentIndex = 0;
+  correctCount = 0;
+  sessionCoins = 0;
+  quizLevelLabel.textContent = `Level ${activeLevel.id} · ${activeLevel.title}`;
+  showScreen("quiz");
+  loadQuestion();
+}
+
+// Wrap startLevel so every level teaches first before quizzing
+startLevel = function (level) {
+  activeLevel = level;
+  activeLessonCards = LESSONS[level.id] || [];
+
+  if (activeLessonCards.length === 0) {
+    beginQuizNow();
+    return;
+  }
+
+  lessonIndex = 0;
+  lessonLevelLabel.textContent = `Learn · Level ${level.id}: ${level.title}`;
+  mapScreen.classList.add("hidden");
+  shopScreen.classList.add("hidden");
+  quizScreen.classList.add("hidden");
+  resultScreen.classList.add("hidden");
+  bottomNav.classList.add("hidden");
+  lessonScreen.classList.remove("hidden");
+  showLessonCard();
+};
+
+lessonNextBtn.addEventListener("click", () => {
+  lessonIndex += 1;
+  if (lessonIndex < activeLessonCards.length) {
+    showLessonCard();
+  } else {
+    beginQuizNow();
+  }
+});
+
+skipLessonBtn.addEventListener("click", beginQuizNow);
+quitLessonBtn.addEventListener("click", () => {
+  lessonScreen.classList.add("hidden");
+  showScreen("map");
+});
