@@ -714,4 +714,13 @@ body {
   color: var(--teal-dark);
 }
 
-.nav-icon { font-size
+.nav-icon { font-size: 1.3rem; }
+
+@media print {
+  body { background: #ffffff; }
+  .top-bar, .bottom-nav, .quiz-top, .cert-input-label, .cert-input, #cert-print-btn {
+    display: none !important;
+  }
+  .app-shell { border: none; max-width: 100%; }
+  .certificate-card { box-shadow: none; margin: 0; }
+}
