@@ -159,3 +159,71 @@ body {
 .hidden {
   display: none;
 }
+/* Multi-Unit Path Styles */
+.map-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.map-heading {
+  font-size: 1.45rem;
+  font-weight: 900;
+}
+
+.unit-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.unit-card {
+  width: 100%;
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 16px 20px;
+  border-bottom: 5px solid rgba(0, 0, 0, 0.2);
+}
+
+.unit-card .unit-kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  opacity: 0.9;
+}
+
+.unit-card .unit-title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  margin-top: 2px;
+}
+
+.unit-card .unit-desc {
+  font-size: 0.85rem;
+  font-weight: 700;
+  opacity: 0.92;
+  margin-top: 4px;
+}
+
+.unit-nodes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  padding: 6px 0;
+}
+
+.unit-progress-pill {
+  display: inline-block;
+  margin-top: 8px;
+  background: rgba(255, 255, 255, 0.22);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
